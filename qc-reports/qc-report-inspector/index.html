@@ -30,8 +30,16 @@
 
                     <p><span class="badge rounded-pill text-bg-light">xml</span>This tool only supports EBU QC Report XML files with the following XML namespace:</p>
                     <pre><code id="support-xml"></code></pre>
-                    <p><span class="badge rounded-pill text-bg-light">api</span>The Catalogue API used is:</p>
-                    <pre><code id="support-api"></code></pre>
+                    <div class="mb-3">
+                        <label for="catalogue-api-version" class="form-label"><span class="badge rounded-pill text-bg-light">api</span>The Catalogue API used is:</label>
+                        <div class="input-group">
+                            <span class="input-group-text">https://qc.ebu.io/api/</span>
+                            <select id="catalogue-api-version" class="form-select">
+                                <option value="v2" selected>v2</option>
+                                <option value="v3">v3</option>
+                            </select>
+                        </div>
+                    </div>
 
                     <button id="open_report_button" type="button" class="btn btn-outline-secondary" disabled>Open report</button>
                 </div>

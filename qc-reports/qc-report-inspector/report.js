@@ -1,6 +1,6 @@
 import * as xmllint from "./node_modules/xmllint-wasm/index-browser.mjs";
 
-const catalogue_api_prefix = "https://qc.ebu.io/api/v2";
+const catalogue_api_base_url = "https://qc.ebu.io/api/";
 let xsd_text = "";
 const parser = new DOMParser();
 
@@ -101,6 +101,7 @@ async function processDoc() {
     resultsReset();
     validationMessagesReset();
 
+    const catalogue_api_prefix = `${catalogue_api_base_url}${document.querySelector("#catalogue-api-version").value}`;
     const results_div = document.querySelector("#results");
 
     let xml_doc_text;
@@ -275,7 +276,6 @@ fetch("../../qc-data-model/qc.xsd")
     const xsd_doc_targetNamespace = xsd_doc.documentElement.getAttribute("targetNamespace");
     
     document.querySelector("#support-xml").insertAdjacentHTML("beforeend", xsd_doc_targetNamespace);
-    document.querySelector("#support-api").insertAdjacentHTML("beforeend", catalogue_api_prefix);
 
     const ToolInformationModal = document.querySelector("#ToolInformationModal");
     ToolInformationModal.addEventListener("show.bs.modal", event => {
